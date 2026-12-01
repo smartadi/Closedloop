@@ -201,53 +201,71 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 \aditya{In closed loop, the initial deviation explained the largest share of the variation in the transient window ( unique $R^2 = 0.32 \pm 0.04$, mean $\pm$ SEM over 11 sessions with face video) but almost none in the steady-state window ( $0.02 \pm 0.02$; Figure~\ref{fig:figure4}B).}
 \aditya{In the steady-state window, absolute 1--4\,Hz power explained the most ($0.12 \pm 0.05$), relative power little ($0.03 \pm 0.03$) and motion none ($\le 0.001$).}
 \aditya{Thus, different states were associated with closed-loop error in the transient and in the steady state.}
-\aditya{To ask whether feedback removed this state-related error, we compared open and closed-loop RMSE as a function of each state (Figure~\ref{fig:figure4}C).}
+% \aditya{To ask whether feedback removed this state-related error, we compared open and closed-loop RMSE as a function of each state (Figure~\ref{fig:figure4}C).}
 
-\aditya{We then fitted steady-state RMSE against each state within each session, separately in open and closed loop, and tested the slopes across sessions (Figure~\ref{fig:figure4}C; 15 sessions from 4 mice, 11 for motion; Table~\ref{tab:fig4_state_stats}).}
+% \aditya{We then fitted steady-state RMSE against each state within each session, separately in open and closed loop, and tested the slopes across sessions (Figure~\ref{fig:figure4}C; 15 sessions from 4 mice, 11 for motion; Table~\ref{tab:fig4_state_stats}).}
+\aditya{To ask whether feedback removed the state-related error, we fitted steady-state RMSE against each state within each session, separately in open and closed loop, and tested the slopes across sessions (Figure~\ref{fig:figure4}C; 15 sessions from 4 mice, 11 for motion; Table~\ref{tab:fig4_state_stats}).}
 \aditya{A negative slope of the closed- to open-loop ratio (CL/OL) means that feedback removed a larger fraction of the error as the state increased.}
-\ai{Movement was the only state with such a slope.}
-\ai{Open-loop error increased with movement ($+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), closed-loop error did not ($p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$; all 11 sessions).}
-\ai{With absolute 1--4\,Hz power, open- and closed-loop error increased by similar amounts ($+0.28$, $p = 0.0098$; $+0.32$, $p = 7.1\times10^{-4}$), and the CL/OL ratio did not change significantly, whether power was measured during stimulation ($p = 0.094$) or over the 5\,s before onset with the laser off ($p = 0.49$).}
-\ai{The CL/OL ratio increased with relative 1--4\,Hz power ($+7\%$ per SD, $p = 6.5\times10^{-4}$) but not when relative power was measured with the laser off ($p = 0.27$), and it did not change with the initial deviation ($p = 0.91$).}
+% \ai{Movement was the only state with such a slope.}
+% \ai{Open-loop error increased with movement ($+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), closed-loop error did not ($p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$; all 11 sessions).}
+% \ai{With absolute 1--4\,Hz power, open- and closed-loop error increased by similar amounts ($+0.28$, $p = 0.0098$; $+0.32$, $p = 7.1\times10^{-4}$), and the CL/OL ratio did not change significantly, whether power was measured during stimulation ($p = 0.094$) or over the 5\,s before onset with the laser off ($p = 0.49$).}
+% \ai{The CL/OL ratio increased with relative 1--4\,Hz power ($+7\%$ per SD, $p = 6.5\times10^{-4}$) but not when relative power was measured with the laser off ($p = 0.27$), and it did not change with the initial deviation ($p = 0.91$).}
+\aditya{Motion was the only state with such a slope.}
+\aditya{Open-loop error increased with motion ($+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), closed-loop error did not ($p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$; all 11 sessions).}
+\aditya{Because the open-loop command was the same on every trial, the increase in open-loop error suggests that trials with more motion departed further from the predictable, trial-averaged response.}
+\aditya{With absolute 1--4\,Hz power, open and closed-loop error increased by similar amounts ($+0.28$ and $+0.32\,\%\,\Delta F/F$ per SD; $p = 0.0098$ and $p = 7.1\times10^{-4}$).}
+\aditya{The CL/OL ratio did not change significantly with absolute power, whether power was measured during stimulation ($p = 0.094$) or over the 5\,s before onset with the laser off ($p = 0.49$).}
+\aditya{The CL/OL ratio increased with relative 1--4\,Hz power ($+7\%$ per SD, $p = 6.5\times10^{-4}$), but not when relative power was measured with the laser off ($p = 0.27$).}
+\aditya{The CL/OL ratio did not change with the initial deviation ($p = 0.91$).}
+\aditya{Thus, closed-loop error did not increase with motion but increased with absolute 1--4\,Hz power as much as open-loop error did.}
 
-\ai{Residual power, the activity left after subtracting each condition's trial average, shows which frequencies feedback reduced (Figure~\ref{fig:figure4}D).}
-\ai{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$; all 15 sessions), did not change it at 1--2\,Hz ($0.92$, $p = 0.37$), and increased it at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
-\ai{Before stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$.}
-\ai{The increase spanned 2.8 to 6.6\,Hz, which includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
+% \ai{Residual power, the activity left after subtracting each condition's trial average, shows which frequencies feedback reduced (Figure~\ref{fig:figure4}D).}
+% \ai{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$; all 15 sessions), did not change it at 1--2\,Hz ($0.92$, $p = 0.37$), and increased it at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
+% \ai{Before stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$.}
+% \ai{The increase spanned 2.8 to 6.6\,Hz, which includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
+\ai{To find out why closed-loop error increased with absolute 1--4\,Hz power but not with motion, we asked which frequencies feedback reduced.}
+\aditya{We divided closed-loop by open-loop residual power, the activity left after subtracting each condition's trial average, at each frequency (Figure~\ref{fig:figure4}D; 15 sessions from 4 mice).}
+\aditya{A ratio below one means that feedback suppressed fluctuations at that frequency, and a ratio above one that it amplified them.}
+\aditya{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$, $p = 7.9\times10^{-7}$; all 15 sessions) and did not change it at 1--2\,Hz ($0.92$, $p = 0.37$).}
+\aditya{It increased residual power at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and at 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
+\aditya{Before the stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$ (all $p > 0.3$).}
+\aditya{The confidence interval lay above one mainly from 2.8 to 6.6\,Hz, a range that includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
+\aditya{Thus, the error that feedback left depended on frequency as well as on state.}
+
 \ai{The extra residual power of trials with high absolute 1--4\,Hz power did not differ between open and closed loop ($p \ge 0.22$; Figure~\ref{fig:figure4}E).}
 \ai{One explanation for these results is the limit on the frequencies the loop can reduce, set by its delay and by the kinetics of the opsin and indicator (Discussion).}
 \ai{Error that accompanies 1--4\,Hz power would then persist under feedback without any change in how cortex responds to the laser, and the movement result would follow if the fluctuations that accompany movement fall within the range the loop can reduce.}
-\ai{Absolute power measures the amplitude of ongoing activity, which adds to the response as a disturbance~\citep{Arieli1996,Shimaoka2019}, whereas relative power measures spectral state regardless of amplitude; the two were correlated but not redundant (within-session Spearman $\rho$, median $0.42$, range $0.07$--$0.77$ over 15 sessions).}
-\ai{Motion and power were measured from 2\,s before onset to the end of stimulation, a 5\,s window that resolves the full 1--4\,Hz band, so absolute power was taken over 1--4\,Hz (Materials and Methods).}
-\ai{Face video was available for 11 of the 15 sessions; the other 4 were excluded from all motion analyses.}
+% \ai{Absolute power measures the amplitude of ongoing activity, which adds to the response as a disturbance~\citep{Arieli1996,Shimaoka2019}, whereas relative power measures spectral state regardless of amplitude; the two were correlated but not redundant (within-session Spearman $\rho$, median $0.42$, range $0.07$--$0.77$ over 15 sessions).}
+% \ai{Motion and power were measured from 2\,s before onset to the end of stimulation, a 5\,s window that resolves the full 1--4\,Hz band, so absolute power was taken over 1--4\,Hz (Materials and Methods).}
+% \ai{Face video was available for 11 of the 15 sessions; the other 4 were excluded from all motion analyses.}
 
-\ai{Within closed-loop trials, different variables explained the error in the transient and in the steady state (Figure~\ref{fig:figure4}B,C).}
-\ai{We regressed each trial's RMSE on the state variables within each of the 11 sessions with face video and computed how much of its trial-to-trial variation each variable explained beyond the others (unique $R^2$); the two power measures entered separate models with the initial deviation and motion (Materials and Methods).}
-\ai{The initial deviation explained much of the variation in transient error (unique $R^2 = 0.53 \pm 0.05$, mean $\pm$ SEM over sessions) but almost none in the steady state ($0.03 \pm 0.03$).}
-\ai{Absolute 1--4\,Hz power explained a modest part in both windows ($0.11 \pm 0.05$ and $0.11 \pm 0.06$), more than any other variable in the steady state, and remained the largest when relative power was added to the same model (Figure~\ref{fig:f4_exemplars}B,C).}
-\ai{Relative power explained little ($0.05 \pm 0.03$ and $0.03 \pm 0.02$) and motion nothing beyond the other variables ($\le 0.001$), so closed-loop error varied with the amplitude of 1--4\,Hz activity but not with motion.}
+% \ai{Within closed-loop trials, different variables explained the error in the transient and in the steady state (Figure~\ref{fig:figure4}B,C).}
+% \ai{We regressed each trial's RMSE on the state variables within each of the 11 sessions with face video and computed how much of its trial-to-trial variation each variable explained beyond the others (unique $R^2$); the two power measures entered separate models with the initial deviation and motion (Materials and Methods).}
+% \ai{The initial deviation explained much of the variation in transient error (unique $R^2 = 0.53 \pm 0.05$, mean $\pm$ SEM over sessions) but almost none in the steady state ($0.03 \pm 0.03$).}
+% \ai{Absolute 1--4\,Hz power explained a modest part in both windows ($0.11 \pm 0.05$ and $0.11 \pm 0.06$), more than any other variable in the steady state, and remained the largest when relative power was added to the same model (Figure~\ref{fig:f4_exemplars}B,C).}
+% \ai{Relative power explained little ($0.05 \pm 0.03$ and $0.03 \pm 0.02$) and motion nothing beyond the other variables ($\le 0.001$), so closed-loop error varied with the amplitude of 1--4\,Hz activity but not with motion.}
 
-\ai{We then compared open- and closed-loop steady-state error across the range of each state, fitting RMSE against the state within each session and testing the slopes across sessions (Figure~\ref{fig:figure4}D; 15 sessions from 4 mice, or 11 for motion; Materials and Methods).}
-\ai{Each slope is per within-session standard deviation (SD) of the state.}
-\ai{A positive open-loop (OL) slope means that the error of a fixed input increases with the state, that is, the state brings larger disturbances.}
-\ai{If the closed-loop (CL) slope is nevertheless flat or negative, feedback corrects these disturbances, and we call the state more controllable.}
-Closed-loop alone cannot characterize the effect of state on improvement of ability to control over open loop, as the open-loop could also be just as effective if disturbances are perturbing the trial.
-\ai{Dividing closed- by open-loop error gives the fraction of error that remained under feedback (CL/OL ratio), which decreases when feedback removes a larger fraction of the error as the state increases and remains constant when closed-loop error is a fixed fraction of open-loop error, even if both increase.}
-\ai{Table~\ref{tab:fig4_state_stats} gives every estimate with its $p$ value and, as a check, a Holm-adjusted value.}
+% \ai{We then compared open- and closed-loop steady-state error across the range of each state, fitting RMSE against the state within each session and testing the slopes across sessions (Figure~\ref{fig:figure4}D; 15 sessions from 4 mice, or 11 for motion; Materials and Methods).}
+% \ai{Each slope is per within-session standard deviation (SD) of the state.}
+% \ai{A positive open-loop (OL) slope means that the error of a fixed input increases with the state, that is, the state brings larger disturbances.}
+% \ai{If the closed-loop (CL) slope is nevertheless flat or negative, feedback corrects these disturbances, and we call the state more controllable.}
+% Closed-loop alone cannot characterize the effect of state on improvement of ability to control over open loop, as the open-loop could also be just as effective if disturbances are perturbing the trial.
+% \ai{Dividing closed- by open-loop error gives the fraction of error that remained under feedback (CL/OL ratio), which decreases when feedback removes a larger fraction of the error as the state increases and remains constant when closed-loop error is a fixed fraction of open-loop error, even if both increase.}
+% \ai{Table~\ref{tab:fig4_state_stats} gives every estimate with its $p$ value and, as a check, a Holm-adjusted value.}
 
-\ai{Closed loop lowered error across the range of every state, but the states differed in how controllable they were.}
-\ai{Of the four states, only movement met the criterion for a more controllable state.}
-\ai{Open-loop error increased with movement (OL slope $+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), the CL slope was not significant ($-0.06$, $p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$, significant after Holm adjustment; in all 11 sessions and all 4 mice).}
-\ai{Thus, the more the animal moved, the larger the fraction of error that feedback removed.}
-\ai{By contrast, the fraction of error that feedback removed did not change significantly with absolute 1--4\,Hz power (CL/OL ratio $+7\%$ per SD, $p = 0.094$): open-loop error increased with it ($+0.28$, $p = 0.0098$) and closed-loop error by a similar amount ($+0.32$, $p = 7.1\times10^{-4}$, significant after Holm adjustment; in all 15 sessions and all 4 mice).}
-\ai{Relative 2--4\,Hz power was not associated with open-loop error ($p = 0.98$), whereas closed-loop error ($p = 0.035$) and the CL/OL ratio ($+5\%$ per SD, $p = 0.029$) increased slightly with it; neither effect survived the Holm adjustment.}
-\ai{Closed-loop error also increased with the initial deviation ($p = 0.014$), and open-loop error by a similar amount that was not significant ($p = 0.056$), so the CL/OL ratio did not change significantly ($0\%$ per SD, 95\% confidence interval $-7$ to $7\%$, $p = 0.91$) and feedback removed a similar fraction of error whether a trial began far from or near the target level.}
-\ai{Because the power measures spanned the stimulation period, which the loop affects, we repeated the fits with power measured over the 5\,s before onset, with the laser off.}
-\ai{The result for absolute power was similar (OL slope $+0.21$, $p = 0.0054$; CL slope $+0.21$, $p = 0.010$; CL/OL ratio $+1.5\%$, $p = 0.49$), whereas the increase in the ratio with relative power was no longer significant ($+1.8\%$, $p = 0.57$).}
+% \ai{Closed loop lowered error across the range of every state, but the states differed in how controllable they were.}
+% \ai{Of the four states, only movement met the criterion for a more controllable state.}
+% \ai{Open-loop error increased with movement (OL slope $+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), the CL slope was not significant ($-0.06$, $p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$, significant after Holm adjustment; in all 11 sessions and all 4 mice).}
+% \ai{Thus, the more the animal moved, the larger the fraction of error that feedback removed.}
+% \ai{By contrast, the fraction of error that feedback removed did not change significantly with absolute 1--4\,Hz power (CL/OL ratio $+7\%$ per SD, $p = 0.094$): open-loop error increased with it ($+0.28$, $p = 0.0098$) and closed-loop error by a similar amount ($+0.32$, $p = 7.1\times10^{-4}$, significant after Holm adjustment; in all 15 sessions and all 4 mice).}
+% \ai{Relative 2--4\,Hz power was not associated with open-loop error ($p = 0.98$), whereas closed-loop error ($p = 0.035$) and the CL/OL ratio ($+5\%$ per SD, $p = 0.029$) increased slightly with it; neither effect survived the Holm adjustment.}
+% \ai{Closed-loop error also increased with the initial deviation ($p = 0.014$), and open-loop error by a similar amount that was not significant ($p = 0.056$), so the CL/OL ratio did not change significantly ($0\%$ per SD, 95\% confidence interval $-7$ to $7\%$, $p = 0.91$) and feedback removed a similar fraction of error whether a trial began far from or near the target level.}
+% \ai{Because the power measures spanned the stimulation period, which the loop affects, we repeated the fits with power measured over the 5\,s before onset, with the laser off.}
+% \ai{The result for absolute power was similar (OL slope $+0.21$, $p = 0.0054$; CL slope $+0.21$, $p = 0.010$; CL/OL ratio $+1.5\%$, $p = 0.49$), whereas the increase in the ratio with relative power was no longer significant ($+1.8\%$, $p = 0.57$).}
 
-\ai{Thus, as movement increased, feedback removed a larger fraction of the error, whereas as 1--4\,Hz power increased, closed-loop error increased, and this power accounted for more of the variation in steady-state closed-loop error than any other state (Figure~\ref{fig:figure4}C).}
-\ai{One explanation for these results is the limit on the frequencies that the loop can control, which the kinetics of the opsin and indicator and the delay of the controller would set (see Discussion).}
-\ai{Error that accompanies 1--4\,Hz power would then persist under feedback without any change in how cortex responds to the laser, and the movement result would follow if the fluctuations that accompany movement are slow enough to fall within the controllable range.}
+% \ai{Thus, as movement increased, feedback removed a larger fraction of the error, whereas as 1--4\,Hz power increased, closed-loop error increased, and this power accounted for more of the variation in steady-state closed-loop error than any other state (Figure~\ref{fig:figure4}C).}
+% \ai{One explanation for these results is the limit on the frequencies that the loop can control, which the kinetics of the opsin and indicator and the delay of the controller would set (see Discussion).}
+% \ai{Error that accompanies 1--4\,Hz power would then persist under feedback without any change in how cortex responds to the laser, and the movement result would follow if the fluctuations that accompany movement are slow enough to fall within the controllable range.}
 
 % ------------------------------------------------------------
 \subsection*{Feedback partly rejects a disturbance predicted from the contralateral hemisphere}
