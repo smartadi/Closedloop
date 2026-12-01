@@ -191,16 +191,20 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 \subsection*{Controller performance is brain-state dependent}
 % ------------------------------------------------------------
 \aditya{The internal model principle states that a feedback controller can robustly reject a disturbance only if it contains a model of the process that generates it~\citep{francis1976internal}}.
-\aditya{We use the RMSE of each trial's tracking performance as a marker for much well the controller can regect the  disturbance observed during that particular trial's state}
+\aditya{We use the RMSE of each trial's tracking performance as a marker for efficiency of the controller in rejecting the disturbance observed during that particular trial's state. By this principle, a poorly performing controller under a particular state does not have the sufficient information.}
 \aditya{To test this, we described each trial by its initial deviation from the target level and by motion, relative 1--4\,Hz power and absolute 1--4\,Hz power from 2\,s before onset to the end of stimulation (Figure~\ref{fig:figure4}A; Materials and Methods).}
-\aditya{Here, the absolute power measures the amplitude of ongoing activity, which adds to the response~\citep{Arieli1996,Shimaoka2019}, and relative power measures spectral shape regardless of amplitude (within-session Spearman $\rho$ between the two, median $0.61$, 15 sessions).}
-\aditya{We use a linear model to describe which of these states contribute to RMSE during closed loop tracking.}
+\aditya{Absolute 1--4\,Hz power indexes cortical synchronization, the state in which population activity fluctuates together at low frequencies~\citep{Harris2011,Jacobs2020}.}
+\aditya{It is high in sleep and in quiet wakefulness when arousal is low, such as drowsiness, and low during arousal and task engagement~\citep{Harris2011,Reimer2014,Vinck2015,McGinley2015,Jacobs2020}.}
+\aditya{Relative 1--4\,Hz power is the fraction of 0.4--10\,Hz power in that band and describes the shape of the spectrum.}
+\aditya{The two measures were correlated (within-session Spearman $\rho$, median $0.61$, range $0.38$--$0.80$, 15 sessions).}
+\aditya{Within each session, we fitted closed-loop RMSE with a linear model of all four states and report each state's unique $R^2$, the variance it explained beyond the other three (Materials and Methods).}
+\aditya{In closed loop, the initial deviation explained the largest share of the variation in the transient window ( unique $R^2 = 0.32 \pm 0.04$, mean $\pm$ SEM over 11 sessions with face video) but almost none in the steady-state window ( $0.02 \pm 0.02$; Figure~\ref{fig:figure4}B).}
+\aditya{In the steady-state window, absolute 1--4\,Hz power explained the most ($0.12 \pm 0.05$), relative power little ($0.03 \pm 0.03$) and motion none ($\le 0.001$).}
+\aditya{Thus, different states were associated with closed-loop error in the transient and in the steady state.}
+\aditya{To ask whether feedback removed this state-related error, we compared open and closed-loop RMSE as a function of each state (Figure~\ref{fig:figure4}C).}
 
-\aditya{In closed loop, the initial deviation explained most of the trial-to-trial variation during transient window (0--1\,s; unique $R^2 = 0.42 \pm 0.05$, mean $\pm$ SEM over 11 sessions with face video) but almost none during steady state (1--3\,s; $0.01 \pm 0.02$; Figure~\ref{fig:figure4}B).}
-\aditya{In the steady state window, absolute 1--4\,Hz power explained the most ($0.13 \pm 0.06$), relative power little ($0.03 \pm 0.03$) and motion none ($\le 0.003$; Figure~\ref{fig:f4_exemplars}B--D).}
-
-\ai{We then fitted steady-state RMSE against each state within each session, separately in open and closed loop, and tested the slopes across sessions (Figure~\ref{fig:figure4}C; 15 sessions from 4 mice, 11 for motion; Table~\ref{tab:fig4_state_stats}).}
-\ai{A negative slope of the closed- to open-loop ratio (CL/OL) means that feedback removed a larger fraction of the error as the state increased.}
+\aditya{We then fitted steady-state RMSE against each state within each session, separately in open and closed loop, and tested the slopes across sessions (Figure~\ref{fig:figure4}C; 15 sessions from 4 mice, 11 for motion; Table~\ref{tab:fig4_state_stats}).}
+\aditya{A negative slope of the closed- to open-loop ratio (CL/OL) means that feedback removed a larger fraction of the error as the state increased.}
 \ai{Movement was the only state with such a slope.}
 \ai{Open-loop error increased with movement ($+0.24\,\%\,\Delta F/F$ per SD, $p = 0.011$), closed-loop error did not ($p = 0.16$), and the CL/OL ratio decreased by 13\% per SD ($p = 0.0023$; all 11 sessions).}
 \ai{With absolute 1--4\,Hz power, open- and closed-loop error increased by similar amounts ($+0.28$, $p = 0.0098$; $+0.32$, $p = 7.1\times10^{-4}$), and the CL/OL ratio did not change significantly, whether power was measured during stimulation ($p = 0.094$) or over the 5\,s before onset with the laser off ($p = 0.49$).}
