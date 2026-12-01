@@ -56,10 +56,10 @@ To characterize the input--output relationship, we delivered brief optogenetic i
     \includegraphics[width=\linewidth]{images/Figure2.pdf}
     \caption{\textbf{A low-order linear model captures the trial-averaged cortical stimulation response.}\\
     \small{
-    \textbf{A:} Trial-averaged $\Delta F/F$ responses to open-loop impulses in one session (Mouse 1b, the session in C) at five of its ten amplitudes (0--1.43\,mW); shading, $\pm$1\,SD across trials. Gray band, $-0.2$ to $0.5$\,s, shows the LTI the model-fit window. Red trace shows the laser command which is a single pulse at $t = 0$.\\
+    \textbf{A:} Trial-averaged $\Delta F/F$ responses to open-loop impulses in one session (Mouse 1b, the session in C) at five of its ten amplitudes (0--1.43\,mW). \ai{Shading shows $\pm$1 SEM across trials at 0 and 1.43\,mW ($n = 196$ and $82$ trials). The bracket marks the window used to fit the LTI model ($-0.2$ to $0.5$\,s).} Red trace shows the laser command which is a single pulse at $t = 0$.\\
     \textbf{B:} Evoked suppression (mean $\Delta F/F$ over the 200\,ms after onset) versus stimulation amplitude for four sessions from three mice (Mice 5a and 5b are two sessions of same animal). Points show mean $\pm$ SEM across trials (atleast $n = 50$ trials per amplitude) Table~\ref{tab:stat_counts}), the lines show linear fits.\\
 \textbf{C:} Model fit within one session (Mouse 1b) showing one pair of curves per amplitude. Shown here, the trial-averaged response of held-out trials (solid) and the prediction of a low-order LTI model(dashed). Legend, held-out $R^2$ of this split at each amplitude.\\
-\textbf{D:} Model fit in every session: held-out $R^2$ of each session's model (median and interquartile range over 100 random split-halves of its trials). Dotted line shows pooled median.\\
+\textbf{D:} Model fit in every session: held-out $R^2$ of each session's model (median and interquartile range over 100 random split-halves of its trials\ai{, each half used once to fit and once to test, 200 values per session}). Dotted line shows pooled median.\\
 \textbf{E:} Cross-session model swap: $R^2$ of each session's LTI model (rows) on every session's measured response (columns), with a gain fitted for each pair. The diagonal entries are in-sample fits.\\
 \textbf{F:} Dip (open squares) and rebound (filled circles) time constants of each session's fitted model. The triangles mark rebound time constants beyond the $0.5$\,s fit window. The dotted line shows median dip time constant.\\
     \textbf{G:} Per session single-trial variability against pre-stimulus state . Trial-to-trial variability is the root-mean-square deviation of each trial's response from the trial-averaged response at the particular amplitude. Responses are normalized within each session and amplitude so that 1 marks a typical trial (dotted line). From left to right, panels group trials by quartile of motion energy, relative 1--4\,Hz power (fraction of 0.4--10\,Hz power) and absolute 1--4\,Hz power over the 1\,s before onset (1516 trials, 4 sessions). Thin gray lines are sessions,  bold line are the mean of sessions and dashed line is no stimulus trials.}
@@ -344,7 +344,7 @@ Closed-loop alone cannot characterize the effect of state on improvement of abil
     \ai{\textbf{I--M:} Sinusoidal target level, Mouse~3b, the session of Fig.~\ref{fig:figure5}B--H; MPC replayed on the 57 CL$+$p trials. Red, OL; green, CL$+$p.}
     \ai{\textbf{I:} A trial with a large MPC improvement.}
     \ai{\textbf{J:} Per-trial RMSE over the 4\,s window, paired with the recorded trial.}
-    \ai{\textbf{K:} RMSE across trials over time.}
+    \ai{\textbf{K:} RMSE across trials over time, mean $\pm$ SEM of the squared error, square-rooted after averaging (so the bands are asymmetric).}
     \ai{\textbf{L:} Variance across trials over time.}
     \ai{\textbf{M:} Phase lag of the trial average (OL bar, $71^\circ$, truncated).}}}
     \label{fig:mpc_direct}
