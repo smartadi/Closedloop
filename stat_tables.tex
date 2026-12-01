@@ -36,12 +36,16 @@ All sessions & & & & 1516 \\
 \cmidrule(lr){2-5} \cmidrule(lr){7-8}
 State & Ratio (range) & $t(3)$ & $p$ & Agreeing & $\rho$ & Ratio (range) & $\rho$ \\
 \midrule
-Motion & $0.58$ $(0.50$--$0.81)$ & $-3.90$ & $0.030$ & 4/4 & $-0.22$ & $0.60$ $(0.47$--$0.83)$ & $-0.23$ \\
-Relative 2--4\,Hz & $1.03$ $(0.83$--$1.16)$ & $1.81$ & $0.17$ & 3/4 & $0.15$ & $1.08$ $(0.92$--$1.22)$ & $0.13$ \\
-Absolute 2--4\,Hz & $2.35$ $(1.70$--$2.71)$ & $14.30$ & $7.4\times10^{-4}$ & 4/4 & $0.55$ & $2.70$ $(2.57$--$2.97)$ & $0.57$ \\
+% Motion & $0.58$ $(0.50$--$0.81)$ & $-3.90$ & $0.030$ & 4/4 & $-0.22$ & $0.60$ $(0.47$--$0.83)$ & $-0.23$ \\
+Motion & $0.57$ $(0.48$--$0.72)$ & $-4.84$ & $0.017$ & 4/4 & $-0.25$ & $0.65$ $(0.62$--$0.68)$ & $-0.24$ \\
+% Relative 2--4\,Hz & $1.03$ $(0.83$--$1.16)$ & $1.81$ & $0.17$ & 3/4 & $0.15$ & $1.08$ $(0.92$--$1.22)$ & $0.13$ \\
+Relative 1--4\,Hz & $1.58$ $(1.38$--$2.04)$ & $6.20$ & $0.0085$ & 4/4 & $0.24$ & $1.52$ $(1.34$--$1.79)$ & $0.20$ \\
+% Absolute 2--4\,Hz & $2.35$ $(1.70$--$2.71)$ & $14.30$ & $7.4\times10^{-4}$ & 4/4 & $0.55$ & $2.70$ $(2.57$--$2.97)$ & $0.57$ \\
+Absolute 1--4\,Hz & $2.63$ $(2.23$--$3.20)$ & $21.11$ & $2.3\times10^{-4}$ & 4/4 & $0.57$ & $2.86$ $(1.92$--$3.49)$ & $0.58$ \\
 \bottomrule
 \end{tabular}
-\par\smallskip\parbox{\linewidth}{\footnotesize Stimulus-free versus response within-session variability: median ratio $1.00$, range $0.92$--$1.06$ across sessions. Response relative to stimulus-free variability, top versus bottom quartile (geometric mean, range): motion $0.98$ $(0.93$--$1.06)$, relative 2--4\,Hz $0.95$ $(0.90$--$1.02)$, absolute 2--4\,Hz $0.87$ $(0.66$--$0.99)$. Supporting test, top quartile of this ratio versus the mean of the other three (one-sample $t$-test on per-session log ratios, 3 degrees of freedom): motion $p = 0.22$, relative 2--4\,Hz $p = 0.18$, absolute 2--4\,Hz $p = 0.57$.}
+% \par\smallskip\parbox{\linewidth}{\footnotesize Stimulus-free versus response within-session variability: median ratio $1.00$, range $0.92$--$1.06$ across sessions. Response relative to stimulus-free variability, top versus bottom quartile (geometric mean, range): motion $0.98$ $(0.93$--$1.06)$, relative 2--4\,Hz $0.95$ $(0.90$--$1.02)$, absolute 2--4\,Hz $0.87$ $(0.66$--$0.99)$. Supporting test, top quartile of this ratio versus the mean of the other three (one-sample $t$-test on per-session log ratios, 3 degrees of freedom): motion $p = 0.22$, relative 2--4\,Hz $p = 0.18$, absolute 2--4\,Hz $p = 0.57$.}
+\par\smallskip\parbox{\linewidth}{\footnotesize Stimulus-free versus response within-session variability: median ratio $0.99$, range $0.97$--$1.21$ across sessions. Response relative to stimulus-free variability, top versus bottom quartile (geometric mean, range): motion $0.88$ $(0.73$--$1.06)$, relative 1--4\,Hz $1.04$ $(0.77$--$1.53)$, absolute 1--4\,Hz $0.92$ $(0.72$--$1.16)$. Supporting test, top quartile of this ratio versus the mean of the other three (one-sample $t$-test on per-session log ratios, 3 degrees of freedom): motion $p = 0.45$, relative 1--4\,Hz $p = 0.64$, absolute 1--4\,Hz $p = 0.42$.}
 \end{table}
 
 \begin{table}[!ht]
@@ -79,7 +83,7 @@ Window & Ratio [95\% CI] & Lower & $t$ & $p$ & Wilcoxon $p$ & Below one & LOMO $
 \begin{table}[!ht]
 \centering
 \small
-\caption{\textbf{State dependence of open- and closed-loop tracking error} (Figure~\ref{fig:figure4}D). In each session, ordinary least-squares slopes of per-trial RMSE from 1 to 3\,s after onset on the state, standardized within session; slopes in $\%\,\Delta F/F$ of RMSE per within-session SD of the state, tested across sessions with a two-sided one-sample $t$-test (14 degrees of freedom; 10 for motion; Materials and Methods). Gap, open- minus closed-loop mean RMSE (descriptive; the Figure~\ref{fig:figure3} result). \ai{OL slope and CL slope, open- and closed-loop slopes. CL/OL ratio, closed- minus open-loop slope of $\log$ RMSE, given as the percent change per SD of the ratio of closed- to open-loop RMSE;} negative, the loop removes a larger fraction of the open-loop error. Gap trend, open- minus closed-loop slope (not interpreted; Materials and Methods). $p$, uncorrected, as marked in Figure~\ref{fig:figure4}D; Holm $p$, Holm-adjusted within \ai{the OL and CL slopes (eight tests) and within the CL/OL ratio (four tests)}; Wilcoxon, exact signed-rank test on the same session values. Sessions, sessions whose estimate has the sign of the mean (in parentheses, mice whose mean has that sign). LOMO, the largest $p$ of the $t$-test when each mouse is left out in turn.}
+\caption{\textbf{State dependence of open- and closed-loop tracking error} (Figure~\ref{fig:figure4}C). In each session, ordinary least-squares slopes of per-trial RMSE from 1 to 3\,s after onset on the state, standardized within session; slopes in $\%\,\Delta F/F$ of RMSE per within-session SD of the state, tested across sessions with a two-sided one-sample $t$-test (14 degrees of freedom; 10 for motion; Materials and Methods). Gap, open- minus closed-loop mean RMSE (descriptive; the Figure~\ref{fig:figure3} result). \ai{OL slope and CL slope, open- and closed-loop slopes. CL/OL ratio, closed- minus open-loop slope of $\log$ RMSE, given as the percent change per SD of the ratio of closed- to open-loop RMSE;} negative, the loop removes a larger fraction of the open-loop error. Gap trend, open- minus closed-loop slope (not interpreted; Materials and Methods). $p$, uncorrected, as marked in Figure~\ref{fig:figure4}C; Holm $p$, Holm-adjusted within \ai{the OL and CL slopes (eight tests) and within the CL/OL ratio (four tests)}; Wilcoxon, exact signed-rank test on the same session values. Sessions, sessions whose estimate has the sign of the mean (in parentheses, mice whose mean has that sign). LOMO, the largest $p$ of the $t$-test when each mouse is left out in turn.}
 \label{tab:fig4_state_stats}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{lccccccc}
@@ -97,15 +101,15 @@ Quantity & Estimate [95\% CI] & $t$ & $p$ & Holm $p$ & Wilcoxon $p$ & Sessions &
 \quad Gap & $+0.72$ $[0.52, 0.92]$ & --- & --- & --- & --- & 11/11 (4/4) & --- \\
 \quad \ai{OL slope} & $+0.24$ $[0.07, 0.41]$ & $3.13$ & $0.011$ & $0.069$ & $0.0029$ & 10/11 (4/4) & $0.073$ \\
 \quad \ai{CL slope} & $-0.06$ $[-0.14, 0.03]$ & $-1.51$ & $0.16$ & $0.32$ & $0.32$ & 6/11 (3/4) & $0.27$ \\
-\quad \ai{CL/OL ratio (\% per SD)} & $-13$ $[-19, -6]$ & $-4.06$ & $0.0023$ & $0.0092$ & $9.8\times10^{-4}$ & 11/11 (4/4) & $0.027$ \\
+\quad \ai{CL/OL ratio (\% per SD)} & $-13$ $[-19, -6]$ & $-4.06$ & $0.0023$ & $0.0069$ & $9.8\times10^{-4}$ & 11/11 (4/4) & $0.027$ \\
 \quad Gap trend & $+0.29$ $[0.15, 0.44]$ & $4.54$ & $0.0011$ & --- & $9.8\times10^{-4}$ & 11/11 (4/4) & $0.014$ \\
 \addlinespace
-\multicolumn{8}{l}{\textit{Relative 2--4\,Hz} (15 sessions, 1670 trials)} \\
+\multicolumn{8}{l}{\textit{Relative 1--4\,Hz} (15 sessions, 1670 trials)} \\
 \quad Gap & $+0.76$ $[0.61, 0.91]$ & --- & --- & --- & --- & 15/15 (4/4) & --- \\
-\quad \ai{OL slope} & $0.00$ $[-0.11, 0.11]$ & $-0.03$ & $0.98$ & $0.98$ & $0.56$ & 9/15 (2/4) & $0.99$ \\
-\quad \ai{CL slope} & $+0.10$ $[0.01, 0.19]$ & $2.34$ & $0.035$ & $0.14$ & $0.030$ & 10/15 (4/4) & $0.33$ \\
-\quad \ai{CL/OL ratio (\% per SD)} & $+5$ $[1, 10]$ & $2.43$ & $0.029$ & $0.087$ & $0.012$ & 13/15 (4/4) & $0.13$ \\
-\quad Gap trend & $-0.10$ $[-0.17, -0.03]$ & $-2.89$ & $0.012$ & --- & $0.012$ & 11/15 (4/4) & $0.077$ \\
+\quad \ai{OL slope} & $0.00$ $[-0.13, 0.13]$ & $0.04$ & $0.97$ & $0.97$ & $0.80$ & 6/15 (2/4) & $0.90$ \\
+\quad \ai{CL slope} & $+0.13$ $[0.02, 0.25]$ & $2.50$ & $0.025$ & $0.10$ & $0.035$ & 10/15 (2/4) & $0.41$ \\
+\quad \ai{CL/OL ratio (\% per SD)} & $+7$ $[4, 11]$ & $4.36$ & $6.5\times10^{-4}$ & $0.0026$ & $0.0020$ & 12/15 (4/4) & $0.011$ \\
+\quad Gap trend & $-0.13$ $[-0.20, -0.06]$ & $-3.99$ & $0.0013$ & --- & $0.0034$ & 12/15 (4/4) & $0.023$ \\
 \addlinespace
 \multicolumn{8}{l}{\textit{Absolute 1--4\,Hz} (15 sessions, 1670 trials)} \\
 \quad Gap & $+0.76$ $[0.61, 0.91]$ & --- & --- & --- & --- & 15/15 (4/4) & --- \\
@@ -120,22 +124,44 @@ Quantity & Estimate [95\% CI] & $t$ & $p$ & Holm $p$ & Wilcoxon $p$ & Sessions &
 \begin{table}[!ht]
 \centering
 \small
-\caption{\textbf{Disturbance rejection} (Figure~\ref{fig:figure4}G; 11 sessions, 3 mice, 595 trials). $\mathrm{RR}$, residual error energy relative to the disturbance; below one, the disturbance is rejected. All tests one-sided in the direction of rejection. Open versus closed loop, the same ratios computed on open-loop trials, compared across sessions with the Wilcoxon signed-rank test.}
+\caption{\textbf{Disturbance rejection} (Figure~\ref{fig:figure4}H; 11 sessions, 3 mice, 595 trials). $\mathrm{RR}$, residual error energy relative to the disturbance; below one, the disturbance is rejected. \ai{Closed loop: the mean of $\log \mathrm{RR}$ over the trials of each session, tested against zero across sessions with the two-sided one-sample $t$-test; geometric mean and its 95\% confidence interval. Open versus closed loop: the same ratios computed on open-loop trials, compared across sessions with the one-sided Wilcoxon signed-rank test.}}
 \label{tab:stat_fig4g}
 \begin{tabular}{lcc}
 \toprule
 Measure & Estimate [95\% CI] & Test \\
 \midrule
-$\mathrm{RR}$, session model (primary) & $0.58$ $[0.46, 0.72]$ & $t(9.3) = -5.69$, $p = 1.3\times10^{-4}$ \\
-$\mathrm{RR}$, mouse-nested model & $0.57$ $[0.22, 1.50]$ & $t(1.2) = -4.65$, $p = 0.049$ \\
-Session median $\mathrm{RR}$ (11/11 below one) & $0.72$ & $V = 0$, $p = 4.9\times10^{-4}$ \\
+$\mathrm{RR}$, \ai{closed loop (below one in 10/11 sessions, 3/3 mice)} & $0.62$ $[0.53, 0.74]$ & $t(10) = -6.37$, $p = 8.1\times10^{-5}$ \\
+\quad \ai{Wilcoxon signed-rank on the session means of $\log \mathrm{RR}$} & --- & $p = 0.0020$ \\
+\quad \ai{Leaving out each mouse in turn, largest $p$} & --- & $p = 0.014$ \\
 \addlinespace
 \multicolumn{3}{l}{\textit{Open versus closed loop (medians)}} \\
-\quad $\mathrm{RR}$ (lower in 11/11) & $1.25$ open, $0.72$ closed & $V = 66$, $p = 4.9\times10^{-4}$ \\
-\quad Standing-offset share of residual (lower in 10/11) & $0.35$ open, $0.07$ closed & $V = 65$, $p = 9.8\times10^{-4}$ \\
-\quad Fluctuation energy / disturbance (lower in 10/11) & $0.66$ open, $0.54$ closed & $V = 63$, $p = 0.0024$ \\
+\quad $\mathrm{RR}$ (lower in 10/11) & $1.25$ open, $0.70$ closed & $V = 64$, $p = 0.0015$ \\
+\quad Standing-offset share of residual (lower in 10/11) & $0.36$ open, $0.08$ closed & $V = 65$, $p = 9.8\times10^{-4}$ \\
+\quad Fluctuation energy / disturbance (lower in 9/11) & $0.72$ open, $0.57$ closed & $V = 59$, $p = 0.0093$ \\
 \bottomrule
 \end{tabular}
 \end{table}
+
+% Version before the 2026-12-01 repair, kept as comments:
+% \begin{table}[!ht]
+% \centering
+% \small
+% \caption{\textbf{Disturbance rejection} (Figure~\ref{fig:figure4}G; 11 sessions, 3 mice, 595 trials). $\mathrm{RR}$, residual error energy relative to the disturbance; below one, the disturbance is rejected. All tests one-sided in the direction of rejection. Open versus closed loop, the same ratios computed on open-loop trials, compared across sessions with the Wilcoxon signed-rank test.}
+% \label{tab:stat_fig4g}
+% \begin{tabular}{lcc}
+% \toprule
+% Measure & Estimate [95\% CI] & Test \\
+% \midrule
+% $\mathrm{RR}$, session model (primary) & $0.58$ $[0.46, 0.72]$ & $t(9.3) = -5.69$, $p = 1.3\times10^{-4}$ \\
+% $\mathrm{RR}$, mouse-nested model & $0.57$ $[0.22, 1.50]$ & $t(1.2) = -4.65$, $p = 0.049$ \\
+% Session median $\mathrm{RR}$ (11/11 below one) & $0.72$ & $V = 0$, $p = 4.9\times10^{-4}$ \\
+% \addlinespace
+% \multicolumn{3}{l}{\textit{Open versus closed loop (medians)}} \\
+% \quad $\mathrm{RR}$ (lower in 11/11) & $1.25$ open, $0.72$ closed & $V = 66$, $p = 4.9\times10^{-4}$ \\
+% \quad Standing-offset share of residual (lower in 10/11) & $0.35$ open, $0.07$ closed & $V = 65$, $p = 9.8\times10^{-4}$ \\
+% \quad Fluctuation energy / disturbance (lower in 10/11) & $0.66$ open, $0.54$ closed & $V = 63$, $p = 0.0024$ \\
+% \bottomrule
+% \end{tabular}
+% \end{table}
 
 \clearpage   % flush the tables before the references
