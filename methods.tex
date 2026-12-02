@@ -491,17 +491,22 @@ The other two lacked a usable full-frame recording aligned to the control readou
 No session was excluded on predictor quality.
 We report the predictor's held-out performance instead.
 % \item \emph{Standing setpoint offset.}
-\item \emph{Standing offset from the target level.}
+% \item \emph{Standing offset from the target level.}
+\item \aditya{\emph{Constant offset from the target level.}}
 % For the disturbance-rejection analysis only, we excluded sessions whose closed-loop response stayed above the reference throughout stimulation, because the rejection ratio would count that standing offset as unrejected disturbance.
-For the disturbance-rejection analysis only, we excluded sessions whose closed-loop response stayed above the target level throughout stimulation, because the rejection ratio would count that standing offset as unrejected disturbance.
+% For the disturbance-rejection analysis only, we excluded sessions whose closed-loop response stayed above the target level throughout stimulation, because the rejection ratio would count that standing offset as unrejected disturbance.
+\aditya{For the disturbance-rejection analysis only, we excluded sessions whose closed-loop response stayed above the target level throughout stimulation, because the rejection ratio would count that constant offset as unrejected disturbance.}
 % Over the steady-state window the residual energy splits exactly into $\overline{(A-r)^{2}} = (\bar{A}-r)^{2} + \mathrm{var}(A)$, and we excluded a session when the first term, the standing offset, supplied more than one third of the total.
-Over the steady-state window the residual energy splits exactly into $\overline{(y-r)^{2}} = (\bar{y}-r)^{2} + \mathrm{var}(y)$, with $y$ the closed-loop response, and we excluded a session when the first term, the standing offset, accounted for more than one third of the total.
+% Over the steady-state window the residual energy splits exactly into $\overline{(y-r)^{2}} = (\bar{y}-r)^{2} + \mathrm{var}(y)$, with $y$ the closed-loop response, and we excluded a session when the first term, the standing offset, accounted for more than one third of the total.
+\aditya{Over the steady-state window the residual energy splits exactly into $\overline{(y-r)^{2}} = (\bar{y}-r)^{2} + \mathrm{var}(y)$, with $y$ the closed-loop response, and we excluded a session when the first term, the constant offset, accounted for more than one third of the total.}
 % This removed sessions 1c and 4 (Table~\ref{tab:gains}).
 This removed two sessions, Mouse 1c and Mouse 4 (Table~\ref{tab:gains}).
 % In these two sessions the closed-loop average sat $2.2$ and $1.4\,\%\,\Delta F/F$ above the reference, and the offset supplied $38\%$ and $59\%$ of the residual energy, against $17\%$ or less in each of the other eleven.
-In these two sessions the closed-loop average was $2.2$ and $1.4\,\%\,\Delta F/F$ above the target level, and the offset accounted for $38\%$ and $59\%$ of the residual energy, against $17\%$ or less in each of the other eleven.
+% In these two sessions the closed-loop average was $2.2$ and $1.4\,\%\,\Delta F/F$ above the target level, and the offset accounted for $38\%$ and $59\%$ of the residual energy, against $17\%$ or less in each of the other eleven.
+\aditya{In these two sessions the closed-loop average was $2.3$ and $1.4\,\%\,\Delta F/F$ above the target level, and the offset accounted for $39\%$ and $59\%$ of the residual energy, against $12\%$ or less in each of the other eleven.}
 We chose the threshold after inspecting the sessions.
-Any threshold between 20\% and 37\% selects the same eleven.
+% Any threshold between 20\% and 37\% selects the same eleven.
+\aditya{Any threshold between 13\% and 38\% selects the same eleven.}
 \end{itemize}
 
 % -----------------------------------------------------------------------------
@@ -709,7 +714,8 @@ Both terms were evaluated over the steady-state window.
 Referencing the disturbance to its own baseline rather than to the target level excludes the fixed offset from the disturbance, so $\mathrm{RR} < 1$ means that the controlled response has less energy than the disturbance it opposes.
 We also computed $\mathrm{RR}$ on the open-loop trials of the same sessions, with the same window and leak correction, as a paired comparator in which any error in the scale of $D$ cancels between conditions.
 % For that comparison the numerator was split into the standing offset $(\bar{A}-r)^{2}$ and the fluctuation $\mathrm{var}(A)$, which separates a response sitting at the wrong level from one that fails to follow the disturbance.
-For that comparison the numerator was split into the standing offset $(\bar{A}-r)^{2}$ and the fluctuation $\mathrm{var}(A)$, which separates a response at the wrong level from one that fails to follow the disturbance.
+% For that comparison the numerator was split into the standing offset $(\bar{A}-r)^{2}$ and the fluctuation $\mathrm{var}(A)$, which separates a response at the wrong level from one that fails to follow the disturbance.
+\aditya{For that comparison the numerator was split into the constant offset $(\bar{A}-r)^{2}$ and the fluctuation $\mathrm{var}(A)$, which separates a response at the wrong level from one that fails to follow the disturbance.}
 
 % -----------------------------------------------------------------------------
 \subsection*{Experimental Design and Statistical Analysis}
@@ -775,11 +781,14 @@ To ask whether feedback moved the command toward this input on its own, we corre
 
 \ai{\emph{Residual spectra} (Fig.~\ref{fig:figure4}D,E).}
 \ai{In each session and condition we subtracted the condition's trial-average trace from each trial, which removes the stimulus-locked response.}
-\ai{In open loop, where the command is fixed, the residual is the disturbance itself, and in closed loop it is the disturbance after feedback.}
+\aditya{In open loop, where the command is fixed, the residual is the disturbance itself (ongoing activity and measurement noise), and in closed loop it is the disturbance after feedback.}
+\aditya{If the loop is linear, feedback multiplies a disturbance at frequency $f$ by the sensitivity $S(f) = 1/[1 + H(f)C(f)]$, where $H(f)$ is the transfer function of the cortical response to the laser (the Fourier transform of $h(t)$) and $C(f)$ that of the controller.}
+\aditya{The closed-loop residual is then $S(f)\,d(f)$, with $d$ the open-loop residual, and if open- and closed-loop trials have the same disturbances, $P_{\mathrm{CL}}(f)/P_{\mathrm{OL}}(f) = |S(f)|^{2}$.}
+\aditya{Because the actuator is one-sided and saturating, the loop is only approximately linear, and the ratio is an empirical estimate of $|S(f)|^{2}$.}
 \ai{Each residual over 0--3\,s was Hann-tapered and zero-padded to 1024 points, and its one-sided periodogram, in $(\%\,\Delta F/F)^2\,\mathrm{Hz}^{-1}$ with no normalization, was averaged over trials and multiplied by $n/(n-1)$ for the removed mean.}
-\ai{Fig.~\ref{fig:figure4}D shows $P_{\mathrm{CL}}(f)/P_{\mathrm{OL}}(f)$, the ratio of closed- to open-loop residual power, as the geometric mean across sessions with a $t$-based 95\% confidence interval at each frequency.}
-\ai{The same ratio over the 3\,s before onset, with the laser off in both conditions, is a control that should equal one.}
-\ai{For the band values in the Results we took the ratio of band power in each session over 0--1, 1--2, 2--4 and 4--10\,Hz and tested its logarithm against zero across sessions (one-sample $t$-test, Holm adjustment over the four bands).}
+\aditya{Fig.~\ref{fig:figure4}D shows the open- and closed-loop residual power (top) and their ratio $P_{\mathrm{CL}}(f)/P_{\mathrm{OL}}(f)$ (bottom), each the geometric mean across sessions, with a $t$-based 95\% confidence interval for the ratio at each frequency.}
+\aditya{The same ratio over the 3\,s before onset, with the laser off in both conditions, should equal one if the two conditions have the same disturbances.}
+\aditya{For the band values in the Results we took the ratio of band power in each session over 0--1, 1--2, 2--4 and 4--10\,Hz and report its geometric mean across sessions and the number of sessions in which it was below or above one.}
 \ai{The delay limit is $1/(2\pi\theta) = 3.7$\,Hz, the frequency at which a delay $\theta$ adds one radian of phase lag, with $\theta = 43$\,ms, the mean loop latency (29\,ms; Fig.~\ref{fig:figure1}C) plus the 14\,ms half-sample hold.}
 \ai{For Fig.~\ref{fig:figure4}E we split each session's trials into quartiles of motion or absolute 1--4\,Hz power over $[-2, +3)$\,s and divided the mean residual spectrum of the top quartile by that of the bottom quartile in each condition.}
 \ai{A session entered only with at least 3 trials in each of these quartiles, and the shading is a 95\% bootstrap interval over sessions.}
