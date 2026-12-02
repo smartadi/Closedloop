@@ -179,9 +179,14 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
     % \aditya{\textbf{B:} Error-decomposition model: per-trial tracking error (RMSE) regressed on the state variables within each session; colors as in A.}\\
     \aditya{\textbf{B:} Unique $R^2$ of each state variable for closed-loop RMSE in the transient (0--1\,s, light) and steady-state (dark) windows; relative and absolute power enter separate models with initial deviation and motion. Bars, mean over sessions of the adjusted unique $R^2$ fitted within each session; error bars, SEM ($n = 11$ sessions, 613 trials, 16--108 per session; Materials and Methods).}\\
     \aditya{\textbf{C:} Open- and closed-loop steady-state RMSE ($z$-scored within session) by within-session quartile of each state. Points, mean $\pm$ SEM across sessions ($n = 15$ sessions, 1670 trials; 11 sessions, 1190 trials for motion). OL and CL slope, slopes of open- and closed-loop RMSE on the state; CL/OL, slope of their ratio (fitted on log RMSE). Slopes were fitted to the continuous state within each session and tested across sessions (one-sample $t$-test); quartiles are for display. Arrows, sign of each significant slope; stars, uncorrected $p$; n.s., $p \geq 0.05$; Holm-adjusted values in Table~\ref{tab:fig4_state_stats}.}\\
-    \aditya{\textbf{E:} Ridge weights of the contralateral$\rightarrow$ipsilateral predictor of the controlled activity (representative session, Mouse~1k); black dot, stimulation site.}\\
-    \aditya{\textbf{F:} The open-loop trial average $A$ (black; same session) split into the Global component $G$ (blue; predicted from the contralateral hemisphere) and the Local component $L = A - G$ (red shading). Beige shading, stimulation window; $R^2_{\mathrm{te}}$, held-out $R^2$ of the predictor on spontaneous frames.}\\
-    \aditya{\textbf{G:} Closed-loop rejection ratio (RR; Results) over the steady-state window; $\mathrm{RR} < 1$ indicates rejection. Dots, per-session geometric mean $\pm$1 SD (log scale); blue line and band, geometric mean and 95\% CI from a session-level mixed model; dashed line, $\mathrm{RR} = 1$. Stars, one-sided $t$-test of $\mathrm{RR} < 1$ on the model intercept ($n = 11$ sessions from 3 mice, 595 trials).}}}
+    \aditya{\textbf{D:} Sensitivity of the loop. Top, residual power (trial trace minus the trial average of its condition) during stimulation (0--3\,s) in open loop (OL, red) and closed loop (CL, blue), geometric mean over sessions. Bottom, ratio of closed- to open-loop residual power (black), geometric mean over sessions, with its 95\% confidence interval (gray band), and the same ratio before the stimulus ($-3$ to 0\,s, laser off in both conditions; gray line). Below one, feedback suppressed fluctuations at that frequency, and above one it amplified them. Dotted line, 3.7\,Hz limit set by the loop's delay (Materials and Methods). $n = 15$ sessions from 4 mice.}\\
+    \aditya{\textbf{E:} Residual power of trials in the top quartile of a state divided by that of trials in the bottom quartile (Q4/Q1), at each frequency, for motion (left) and absolute 1--4\,Hz power (right), in open loop (red) and closed loop (blue). State measured from 2\,s before to 3\,s after stimulation onset, residual power over 0--3\,s. Lines, geometric mean over sessions. Bands, 95\% bootstrap interval over sessions (motion, 11 sessions; absolute power, 14 in open and 15 in closed loop). Dashed line, ratio of one.}\\
+    % \aditya{\textbf{E:} Ridge weights of the contralateral$\rightarrow$ipsilateral predictor of the controlled activity (representative session, Mouse~1k); black dot, stimulation site.}\\
+    \aditya{\textbf{F:} Lasso weights of the contralateral$\rightarrow$ipsilateral predictor of the controlled activity (representative session, Mouse~1k, 136 of 408 pixels nonzero). Black dot, stimulation site.}\\
+    % \aditya{\textbf{F:} The open-loop trial average $A$ (black; same session) split into the Global component $G$ (blue; predicted from the contralateral hemisphere) and the Local component $L = A - G$ (red shading). Beige shading, stimulation window; $R^2_{\mathrm{te}}$, held-out $R^2$ of the predictor on spontaneous frames.}\\
+    \aditya{\textbf{G:} The open-loop trial average $A$ (black; same session) split into the Global component $G$ (blue; predicted from the contralateral hemisphere) and the Local component $L = A - G$ (red shading). Gray shading, stimulation window. $R^2$, held-out $R^2$ of the predictor on non-stimulated frames.}\\
+    % \aditya{\textbf{G:} Closed-loop rejection ratio (RR; Results) over the steady-state window; $\mathrm{RR} < 1$ indicates rejection. Dots, per-session geometric mean $\pm$1 SD (log scale); blue line and band, geometric mean and 95\% CI from a session-level mixed model; dashed line, $\mathrm{RR} = 1$. Stars, one-sided $t$-test of $\mathrm{RR} < 1$ on the model intercept ($n = 11$ sessions from 3 mice, 595 trials).}}}
+    \aditya{\textbf{H:} Closed-loop rejection ratio (RR; Results) over the steady-state window. $\mathrm{RR} < 1$ indicates rejection. Dots, per-session geometric mean $\pm$1 SD of the trial RR (log scale). Blue line and band, geometric mean over sessions and its 95\% confidence interval. Dashed line, $\mathrm{RR} = 1$. Stars, two-sided one-sample $t$-test on the session means of $\log \mathrm{RR}$ ($n = 11$ sessions from 3 mice, 595 trials).}}}
     \label{fig:figure4}
 \end{figure}
 % ------------------------------------------------------------
@@ -225,18 +230,33 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 % \ai{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$; all 15 sessions), did not change it at 1--2\,Hz ($0.92$, $p = 0.37$), and increased it at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
 % \ai{Before stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$.}
 % \ai{The increase spanned 2.8 to 6.6\,Hz, which includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
-\ai{To find out why closed-loop error increased with absolute 1--4\,Hz power but not with motion, we asked which frequencies feedback reduced.}
+% \aditya{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$, $p = 7.9\times10^{-7}$; all 15 sessions) and did not change it at 1--2\,Hz ($0.92$, $p = 0.37$).}
+% \aditya{It increased residual power at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and at 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
+% \aditya{Before the stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$ (all $p > 0.3$).}
+% \aditya{The confidence interval lay above one mainly from 2.8 to 6.6\,Hz, a range that includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
+% \aditya{Thus, the error that feedback left depended on frequency as well as on state.}
+\aditya{To characterize the effect of feedback at each frequency, we estimated the sensitivity of the loop.}
+\aditya{The sensitivity is, at each frequency, the amplitude of a disturbance in the controlled activity under feedback relative to its amplitude without feedback.}
 \aditya{We divided closed-loop by open-loop residual power, the activity left after subtracting each condition's trial average, at each frequency (Figure~\ref{fig:figure4}D; 15 sessions from 4 mice).}
+\aditya{In open loop the command was identical across trials, so the open-loop residual was the disturbance itself (Figure~\ref{fig:figure4}D, top), and this ratio estimates the squared sensitivity (Materials and Methods).}
 \aditya{A ratio below one means that feedback suppressed fluctuations at that frequency, and a ratio above one that it amplified them.}
-\aditya{Feedback reduced residual power below 1\,Hz to $0.32$ of open loop (95\% CI $0.24$--$0.43$, $p = 7.9\times10^{-7}$; all 15 sessions) and did not change it at 1--2\,Hz ($0.92$, $p = 0.37$).}
-\aditya{It increased residual power at 2--4\,Hz ($1.39$, $p = 8.8\times10^{-4}$) and at 4--10\,Hz ($1.50$, $p = 6.4\times10^{-5}$).}
-\aditya{Before the stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$ (all $p > 0.3$).}
-\aditya{The confidence interval lay above one mainly from 2.8 to 6.6\,Hz, a range that includes the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
-\aditya{Thus, the error that feedback left depended on frequency as well as on state.}
+\aditya{Below 1\,Hz, feedback reduced residual power to $0.32$ of open loop, and the ratio was below one in all 15 sessions (Figure~\ref{fig:figure4}D, bottom).}
+\aditya{The ratio was close to one from about 1.4 to 2.3\,Hz ($0.92$ at 1--2\,Hz, below one in 9 of 15 sessions).}
+\aditya{Above about 2.3\,Hz, feedback increased residual power ($1.39$ at 2--4\,Hz, above one in 13 of 15 sessions, and $1.50$ at 4--10\,Hz, above one in 14 of 15).}
+\aditya{The increase was largest at 4.2\,Hz ($1.9$), close to the 3.7\,Hz limit set by the loop's delay (Materials and Methods).}
+\aditya{Before the stimulus, with the laser off in both conditions, the ratio was $0.96$--$1.10$ in all bands, as expected if open- and closed-loop trials had the same disturbances.}
+\aditya{Thus, the controller performance depends on the frequency composition of the disturbance.}
 
-\ai{The extra residual power of trials with high absolute 1--4\,Hz power did not differ between open and closed loop ($p \ge 0.22$; Figure~\ref{fig:figure4}E).}
-\ai{One explanation for these results is the limit on the frequencies the loop can reduce, set by its delay and by the kinetics of the opsin and indicator (Discussion).}
-\ai{Error that accompanies 1--4\,Hz power would then persist under feedback without any change in how cortex responds to the laser, and the movement result would follow if the fluctuations that accompany movement fall within the range the loop can reduce.}
+\aditya{Given the sensitivity analysis (Figure~\ref{fig:figure4}D), we analyzed whether the state dependence of controller performance could be explained by the frequency composition of each state.}
+\aditya{To analyze how the residual spectrum differed between trials high and low in each state, we divided the mean residual spectrum of trials in the top quartile of a state by that of trials in the bottom quartile, in each condition (Figure~\ref{fig:figure4}E; 14 sessions for absolute power and 11 for motion).}
+\aditya{The open-loop ratio shows how a state changes the spectrum without feedback, and the closed-loop ratio shows how much of that change remains under feedback.}
+\aditya{For absolute 1--4\,Hz power, the closed-loop ratio was close to the open-loop ratio below 3\,Hz ($0.90$ and $0.92$ times) and higher at 3--6\,Hz ($1.31$ times, in 9 of 14 sessions), where feedback amplified residual power overall (Figure~\ref{fig:figure4}D).}
+\aditya{Thus feedback changed little of the extra activity that came with high absolute power, consistent with closed-loop error increasing with absolute power as much as open-loop error did.}
+\aditya{In open loop, trials with more motion had extra residual power only below 1\,Hz, where feedback reduced residual power most (Figure~\ref{fig:figure4}D), and in closed loop this extra power was absent ($1.69$ times in open and $0.98$ times in closed loop at 0.5--1\,Hz; Figure~\ref{fig:figure4}E).}
+\aditya{This pattern is consistent with feedback removing slow activity that came with motion, but does not establish it.}
+\aditya{These results suggest that the state dependence of controller performance follows from the frequencies at which each state changes cortical activity.}
+\aditya{A feedback controller can reduce disturbances only below a frequency set by the lag between its input and output (Discussion).}
+\aditya{Here that lag comes from the loop latency (median 29\,ms; Figure~\ref{fig:figure1}C) and from the time light takes to change cortical activity, which includes opsin and indicator kinetics (dip timescale, median 0.11\,s; Figure~\ref{fig:figure2}F).}
 % \ai{Absolute power measures the amplitude of ongoing activity, which adds to the response as a disturbance~\citep{Arieli1996,Shimaoka2019}, whereas relative power measures spectral state regardless of amplitude; the two were correlated but not redundant (within-session Spearman $\rho$, median $0.42$, range $0.07$--$0.77$ over 15 sessions).}
 % \ai{Motion and power were measured from 2\,s before onset to the end of stimulation, a 5\,s window that resolves the full 1--4\,Hz band, so absolute power was taken over 1--4\,Hz (Materials and Methods).}
 % \ai{Face video was available for 11 of the 15 sessions; the other 4 were excluded from all motion analyses.}
@@ -273,21 +293,30 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 \subsection*{Feedback partly rejects a disturbance predicted from the contralateral hemisphere}
 % ------------------------------------------------------------
 \aditya{To test disturbance rejection directly on a trial-by-trial basis, we estimated each trial's disturbance from the opposite hemisphere.}
-\aditya{We fitted a linear predictor of the controlled activity from contralateral pixels such that the model predicted activity of the stimulated region as if no stimulation was applied (Figure~\ref{fig:figure4}E)(See Materials and Methods).}
-\aditya{It predicted non-stimulated held-out frames well ($R^2 = 0.75$ in the session of Figure~\ref{fig:figure4}F; median $0.76$, range $0.44$--$0.98$, 13 sessions).}
-\aditya{On a stimulation window of trials, the prediction gave the \emph{Global} component $G$, an estimate of the activity the site would have shown without controller input(Figure~\ref{fig:figure4}F).}
+% \aditya{We fitted a linear predictor of the controlled activity from contralateral pixels such that the model predicted activity of the stimulated region as if no stimulation was applied (Figure~\ref{fig:figure4}E)(See Materials and Methods).}
+% \aditya{It predicted non-stimulated held-out frames well ($R^2 = 0.75$ in the session of Figure~\ref{fig:figure4}F; median $0.76$, range $0.44$--$0.98$, 13 sessions).}
+% \aditya{On a stimulation window of trials, the prediction gave the \emph{Global} component $G$, an estimate of the activity the site would have shown without controller input(Figure~\ref{fig:figure4}F).}
+\aditya{We fitted a sparse linear predictor (lasso) of the controlled activity from contralateral pixels such that the model predicted activity of the stimulated region as if no stimulation was applied (Figure~\ref{fig:figure4}F; Materials and Methods).}
+\aditya{It predicted non-stimulated held-out frames well ($R^2 = 0.74$ in the session of Figure~\ref{fig:figure4}G; median $0.80$, range $0.61$--$0.91$, 13 sessions).}
+\aditya{On a stimulation window of trials, the prediction gave the \emph{Global} component $G$, an estimate of the activity the site would have shown without controller input (Figure~\ref{fig:figure4}G).}
 % \aditya{On a stimulation window of trials, the prediction gave the \emph{Global} component $G$, an estimate of the activity the site would have shown without controller input, and the remainder of the measured response $A$ gave the \emph{Local} component $L = A - G$, the part added by the laser and the controller (Figure~\ref{fig:figure4}F).}
 % \aditya{The split is a linear projection, not a causal decomposition.}
-\aditya{Although the predictor did not use the laser command, contra lateral activity also changed during stimulation, so $G$ contained part of the laser response (median $23\%$ of the open-loop dip of the controlled activity over 0--3\,s).}
+% \aditya{Although the predictor did not use the laser command, contra lateral activity also changed during stimulation, so $G$ contained part of the laser response (median $23\%$ of the open-loop dip of the controlled activity over 0--3\,s).}
+\aditya{Although the predictor did not use the laser command, contralateral activity also changed during stimulation, so $G$ contained part of the laser response (median $22\%$ of the open-loop dip of the controlled activity over 0--3\,s).}
 \aditya{After subtracting this average contribution of the laser in each session and referencing $G$ to its pre-onset baseline, we took the remaining trial-to-trial variation in $G$ as the disturbance $D$ (Materials and Methods).}
 
-\aditya{We quantified disturbance rejection with a rejection ratio (RR), the residual energy (the energy of the deviation of activity from the target level) divided by the energy of $D$, both over the steady-state window; an RR below one indicates rejection.}
-\aditya{Of the 13 sessions with a predictor, we excluded two in which a constant offset accounted for more than one third of the closed-loop residual energy ($38\%$ and $59\%$; Materials and Methods).}
-\aditya{In the remaining 11, closed loop partly rejected the disturbance (geometric-mean RR $0.58$, one-sided $p = 1.3\times10^{-4}$, session-level mixed model; 595 trials, 3 mice; session median below one in all 11; Figure~\ref{fig:figure4}G; Table~\ref{tab:stat_fig4g}).}
-\ai{Under open loop, by contrast, the residual energy exceeded the energy of the disturbance (median session RR $1.25$, against $0.72$ in closed loop; lower in closed loop in all 11 sessions, $p = 4.9\times10^{-4}$).}
-\ai{Most of this difference was in the mean level of activity, which open loop sets only through calibration.}
-\ai{The constant offset accounted for a median of $35\%$ of the residual energy in open loop and $7\%$ in closed loop ($p = 9.8\times10^{-4}$), whereas the energy of the fluctuations decreased less, from $0.66$ to $0.54$ of the disturbance energy ($p = 0.0024$; both lower in closed loop in 10 of 11 sessions).}
-\ai{Consistent with the internal model principle, feedback removed most of the constant offset, which the controller models, and a smaller part of the fluctuations, which it does not.}
+% \aditya{We quantified disturbance rejection with a rejection ratio (RR), the residual energy (the energy of the deviation of activity from the target level) divided by the energy of $D$, both over the steady-state window; an RR below one indicates rejection.}
+% \aditya{Of the 13 sessions with a predictor, we excluded two in which a constant offset accounted for more than one third of the closed-loop residual energy ($38\%$ and $59\%$; Materials and Methods).}
+% \aditya{In the remaining 11, closed loop partly rejected the disturbance (geometric-mean RR $0.58$, one-sided $p = 1.3\times10^{-4}$, session-level mixed model; 595 trials, 3 mice; session median below one in all 11; Figure~\ref{fig:figure4}G; Table~\ref{tab:stat_fig4g}).}
+\aditya{We quantified disturbance rejection with a rejection ratio (RR), the residual energy (the energy of the deviation of activity from the target level) divided by the energy of $D$, both over the steady-state window.}
+\aditya{An RR below one indicates rejection.}
+\aditya{Of the 13 sessions with a predictor, we excluded two in which a constant offset accounted for more than one third of the closed-loop residual energy ($39\%$ and $59\%$; Materials and Methods).}
+\aditya{In the remaining 11, closed loop partly rejected the disturbance (geometric-mean RR $0.62$, 95\% CI $0.53$--$0.74$, two-sided $t$-test across sessions, $p = 8.1\times10^{-5}$; 595 trials, 3 mice; below one in 10 of 11 sessions and in all 3 mice; Figure~\ref{fig:figure4}H; Table~\ref{tab:stat_fig4g}).}
+\aditya{Under open loop, by contrast, the residual energy exceeded the energy of the disturbance (median session RR $1.25$, against $0.70$ in closed loop; lower in closed loop in 10 of 11 sessions, one-sided signed-rank test, $p = 0.0015$).}
+\aditya{Most of this difference was in the mean level of activity, which open loop sets only through calibration.}
+\aditya{The constant offset accounted for a median of $36\%$ of the residual energy in open loop and $8\%$ in closed loop ($p = 9.8\times10^{-4}$; lower in closed loop in 10 of 11 sessions).}
+\aditya{The energy of the fluctuations decreased less, from $0.72$ to $0.57$ of the disturbance energy ($p = 0.0093$; lower in 9 of 11 sessions).}
+\aditya{Consistent with the internal model principle, feedback removed most of the constant offset, which the controller models, and a smaller part of the fluctuations, which it does not.}
 
 % % ------------------------------------------------------------
 \subsection*{\aditya{Preview of the target level corrects the lag of the cortical response}}
