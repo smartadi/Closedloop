@@ -377,48 +377,57 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 \aditya{Preview did so with a model as simple as a fixed delay, which suggests that a controller with a model of the cortical response, such as a model-predictive controller, could correct both errors.}
 
 % ------------------------------------------------------------
-\subsection*{\ai{In simulation, predicting the disturbance lowers the error left by feedback}}
+\subsection*{\aditya{In simulation, predicting the disturbance lowers the error left by feedback}}
 % ------------------------------------------------------------
-\ai{The PI controller corrects error after it has occurred and cannot anticipate disturbances.}
-\ai{To test whether the error it left was predictable, we simulated a model-predictive controller (MPC)~\citep{rawlings2017model}, which uses a model to predict how activity will respond to stimulation, given its recent history.}
-\ai{At every frame, the MPC computes the laser commands over the next second that best track the target level, with a penalty on abrupt changes in the command, applies the first command and repeats the calculation at the next frame (Figure~\ref{fig:mpc_direct}A,B), so it also corrects disturbances that its model did not predict.}
-\ai{Its model was a linear vector autoregressive model with exogenous input (VARX)~\citep{lutkepohl2005new}, which predicts the controlled site from the past second of the controlled site, of 100 sites across the cortex and of the laser command.}
-\ai{On held-out open-loop trials, the VARX predicted the controlled site 200\,ms ahead with $R^2 = 0.41$, against $0.37$ without the cortical sites and $0.10$ for the last observed value, and the cortical sites helped most at longer leads (Figure~\ref{fig:mpc_direct}H; Figure~\ref{fig:supp_varx}).}
+\aditya{The PI controller corrects instantaneously but does not anticipate disturbances. If we could predict the incoming changes we can preempt a stimulation sequence to dissipate its effect on the ongoing activity.}
+\aditya{To test whether the error it left was predictable, we simulated a model-predictive controller (MPC)~\citep{rawlings2017model}, which uses a model to predict how activity will respond to stimulation, given its recent history.}
+\aditya{At every time-frame, the MPC solves an optimization problem that finds a stimulation sequence over a horizon of one second. The optimization objective penalizes the tracking error and abrupt stimulation changes (Figure~\ref{fig:mpc_direct}A,B), with a constraint that the dynamics must follow the predictive model.}
+\aditya{It applies the first stimulation from the optimal sequence and solves the optimization problem at the next frame as new information about incoming disturbances is gathered.}
+\aditya{Its model was a linear vector autoregressive model with exogenous input (VARX)~\citep{lutkepohl2005new}, which predicts the output from the past second of data, which uses 100 evenly distributed cortical sites.}
+\aditya{On held-out open-loop trials, the VARX predicted the controlled site 200\,ms ahead with $R^2 = 0.41$, against $0.37$ without the cortical sites and $0.10$ for the last observed value (Figure~\ref{fig:mpc_direct}H; Figure~\ref{fig:supp_varx}).}
+\aditya{The cortical sites improved the prediction more at longer leads ($R^2 = 0.24$ against $0.15$ at 486\,ms).}
 
-\ai{Running MPC in real time would require new software and lower-latency hardware, so we instead replayed recorded closed-loop trials with the MPC in place of the PI controller.}
-\ai{In each replay, a VARX fitted to the whole session served as the simulated cortex, driven by the trial's recorded one-step prediction residuals, whereas the MPC's own model was fitted without any closed-loop trials (Materials and Methods).}
-\ai{All results in this section are descriptive simulations.}
+\aditya{Since running MPC in real time requires lower-latency hardware and heavier computation we defer the implementation to future work and here we run a simulation on data replayed from closed loop tests, with the MPC in place of the PI controller.}
+\aditya{In each replay, a VARX fitted to the open loop trials from the whole session (Materials and Methods).}
 
-\ai{With a constant target level (Mouse~1e), the MPC lowered the median per-trial RMSE over the steady-state window (1--3\,s) from $1.46$ under the recorded PI controller to $0.88\%\,\Delta F/F$, and its RMSE was lower on 107 of 108 trials (Figure~\ref{fig:mpc_direct}C--E).}
-\ai{Across-trial variance over the same window decreased by $37\%$ (Figure~\ref{fig:mpc_direct}F), and the reduction in RMSE persisted across the penalties on command changes that we tested (Figure~\ref{fig:mpc_direct}G).}
-\ai{With perfect prediction (the simulated cortex and the trial's future residuals), the median per-trial RMSE decreased to $0.27\%\,\Delta F/F$.}
-\ai{On most trials, the limits on the laser command therefore constrained performance only slightly, and most of the error that remained under MPC came from errors in prediction, both from mismatch between the MPC's model and the simulated cortex and from disturbances that could not be forecast.}
-\ai{The exception was the quarter of trials with the largest PI error ($n = 27$), whose median RMSE remained $1.97\%\,\Delta F/F$ with perfect prediction, against $0.21$ for the other trials; $89\%$ of this squared error occurred while the command was at a limit that prevented further correction (activity above the target level at the maximum command, or below it with the laser off).}
+\aditya{With a constant target level (Mouse~1e), the MPC lowered the median per-trial RMSE over the steady-state window (1--3\,s) from $1.46$ under the recorded PI controller to $0.88\%\,\Delta F/F$ (Figure~\ref{fig:mpc_direct}C--E).}
+\aditya{Its RMSE was lower on 107 of 108 trials.}
+\aditya{Across-trial variance over the same window decreased by $37\%$ (Figure~\ref{fig:mpc_direct}F).}
+\aditya{The median ratio of MPC to PI RMSE was between $0.67$ and $0.80$ at every penalty on command changes that we tested (Figure~\ref{fig:mpc_direct}G).}
+\aditya{With perfect prediction (the simulated cortex and the trial's future residuals), the median per-trial RMSE decreased to $0.27\%\,\Delta F/F$.}
+\aditya{On most trials, therefore, the error that remained under MPC came mainly from errors in prediction and not from the limits on the laser command.}
+\aditya{These errors came both from mismatch between the MPC's model and the simulated cortex and from disturbances that could not be forecast.}
+\aditya{The exception was the quarter of trials with the largest PI error ($n = 27$), whose median RMSE remained $1.97\%\,\Delta F/F$ with perfect prediction, against $0.21$ for the other trials.}
+\aditya{In these trials, $89\%$ of the squared error left with perfect prediction occurred while the command was at a limit that prevented further correction (activity above the target level at the maximum command, or below it with the laser off).}
 
-\ai{With the sinusoidal target level, we replayed the 57 CL$+$p trials of the session of Figure~\ref{fig:figure5} (Mouse~3b), the mode that, like the MPC, combined feedback with advance knowledge of the target level.}
-\ai{The MPC lowered the median per-trial RMSE over the 4\,s window from $3.00$ under CL$+$p to $2.67\%\,\Delta F/F$, with lower RMSE on 56 of 57 trials (Figure~\ref{fig:mpc_direct}I--K), lowered across-trial variance to $0.71$ times that of CL$+$p (Figure~\ref{fig:mpc_direct}L) and, as with preview, kept the phase lag near zero, against $71^\circ$ under open loop (Figure~\ref{fig:mpc_direct}M).}
-\ai{In both replays, predicting activity lowered the error and the trial-to-trial variability that feedback left; with a constant target level, the MPC lowered the median error left by feedback by about 40\% with a model fitted to recorded activity and by about 80\% with perfect prediction.}
+\aditya{With the sinusoidal target level, we replayed the 57 CL$+$p trials of Mouse~3b, the session of Figure~\ref{fig:figure5}.}
+\aditya{CL$+$p was the mode that, like the MPC, combined feedback with advance knowledge of the target level.}
+\aditya{The MPC lowered the median per-trial RMSE over the 4\,s window from $3.00$ under CL$+$p to $2.67\%\,\Delta F/F$, with lower RMSE on 56 of 57 trials (Figure~\ref{fig:mpc_direct}I--K).}
+\aditya{It lowered the across-trial variance to $0.71$ times that of CL$+$p (Figure~\ref{fig:mpc_direct}L).}
+\aditya{Its phase lag was $-2^\circ$, against $2^\circ$ under CL$+$p and $71^\circ$ under open loop (Figure~\ref{fig:mpc_direct}M).}
+\aditya{In both replays, the MPC lowered the error and the trial-to-trial variability that feedback left.}
+\aditya{With a constant target level, it lowered the median error by $39\%$ with a model fitted to recorded activity and by $81\%$ with perfect prediction.}
 \begin{figure}[!tp]
     \centering
     \includegraphics[width=\linewidth]{images/Figure6.pdf}
     %% Promoted from the supplement 2026-10-16. I-L (sine replay) added 2026-10-16; assembled as figures_final/FigureMPC.pdf:
     %% panels brain_paper/paper/figures_final/panels/supp_mpc/mpcs_*.pdf (ctrl_mpc_sine_panels.m).
     \caption{\small{
-    \ai{\textbf{In a replay of recorded trials, a model-predictive controller lowers the error that the PI controller leaves.} Simulation on recorded data; descriptive, no statistical tests (Materials and Methods). Gray band, stimulation; dashed line, target level.}
-    \ai{\textbf{A--H:} Constant target level, Mouse~1e (108 closed-loop trials).}
-    \ai{\textbf{A:} The MPC predicts the controlled signal over 1\,s from the controlled site, 100 cortical sites and the laser command (VARX model), plans the laser so that the prediction tracks the target level, applies the first command and replans every frame.}
-    \ai{\textbf{B:} One planning step: signal and laser so far (purple), predicted signal and planned laser over the horizon (magenta), and what followed (gray).}
-    \ai{\textbf{C:} The trial at the median MPC improvement: recorded PI (blue), MPC (purple) and MPC with perfect prediction (light purple); lower traces, laser.}
-    \ai{\textbf{D:} Trial average $\pm$ SD.}
-    \ai{\textbf{E:} Per-trial RMSE over the steady-state window (1--3\,s); lines join trials, bars mark medians.}
-    \ai{\textbf{F:} Variance across trials over time.}
-    \ai{\textbf{G:} MPC/PI RMSE against the command-smoothness penalty $\lambda$; circle, value used.}
-    \ai{\textbf{H:} Prediction $R^2$ against lead time on held-out open-loop trials for the VARX, the same model given only the controlled site and the laser (site $+$ laser) and the last observed value (naive).}
-    \ai{\textbf{I--M:} Sinusoidal target level, Mouse~3b, the session of Fig.~\ref{fig:figure5}B--H; MPC replayed on the 57 CL$+$p trials. Red, OL; green, CL$+$p.}
-    \ai{\textbf{I:} A trial with a large MPC improvement.}
-    \ai{\textbf{J:} Per-trial RMSE over the 4\,s window, paired with the recorded trial.}
-    \ai{\textbf{K:} RMSE across trials over time, mean $\pm$ SEM of the squared error, square-rooted after averaging (so the bands are asymmetric).}
-    \ai{\textbf{L:} Variance across trials over time.}
-    \ai{\textbf{M:} Phase lag of the trial average (OL bar, $71^\circ$, truncated).}}}
+    \aditya{\textbf{In a replay of recorded trials, a model-predictive controller lowers the error that the PI controller leaves.} Simulation on recorded data. Descriptive, no statistical tests (Materials and Methods). Gray band, stimulation. Dashed line, target level.}
+    \aditya{\textbf{A--H:} Constant target level, Mouse~1e (108 closed-loop trials).}
+    \aditya{\textbf{A:} The MPC predicts the controlled signal over 1\,s from the controlled site, 100 cortical sites and the laser command (VARX model), plans the laser so that the prediction tracks the target level, applies the first command and replans every frame.}
+    \aditya{\textbf{B:} One planning step: signal and laser so far (purple), predicted signal and planned laser over the horizon (magenta), and what followed (gray).}
+    \aditya{\textbf{C:} The trial at the median MPC improvement: recorded PI (blue), MPC (purple) and MPC with perfect prediction (light purple). Lower traces, laser.}
+    \aditya{\textbf{D:} Trial average $\pm$ SD.}
+    \aditya{\textbf{E:} Per-trial RMSE over the steady-state window (1--3\,s). Lines join trials. Bars, medians.}
+    \aditya{\textbf{F:} Variance across trials over time.}
+    \aditya{\textbf{G:} MPC/PI RMSE against the command-smoothness penalty $\lambda$. Circle, value used.}
+    \aditya{\textbf{H:} Prediction $R^2$ against lead time on held-out open-loop trials for the VARX, the same model given only the controlled site and the laser (site $+$ laser) and the last observed value (naive).}
+    \aditya{\textbf{I--M:} Sinusoidal target level, Mouse~3b, the session of Figure~\ref{fig:figure5}B--H. MPC replayed on the 57 CL$+$p trials. Red, OL. Green, CL$+$p.}
+    \aditya{\textbf{I:} A trial with a large MPC improvement.}
+    \aditya{\textbf{J:} Per-trial RMSE over the 4\,s window, paired with the recorded trial.}
+    \aditya{\textbf{K:} RMSE across trials over time, mean $\pm$ SEM of the squared error, square-rooted after averaging (so the bands are asymmetric).}
+    \aditya{\textbf{L:} Variance across trials over time.}
+    \aditya{\textbf{M:} Phase lag of the trial average (OL bar, $71^\circ$, truncated).}}}
     \label{fig:mpc_direct}
 \end{figure}
