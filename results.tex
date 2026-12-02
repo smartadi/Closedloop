@@ -329,42 +329,52 @@ The dip, consistent across sessions, therefore sets how quickly stimulation can 
 % % ------------------------------------------------------------
 \subsection*{\aditya{Preview of the target level corrects the lag of the cortical response}}
 % ------------------------------------------------------------
-\ai{To test tracking of a time-varying target level, we used a 1\,Hz sinusoidal target over a 4\,s window, in one mouse.}
-\ai{With preview, the controller received the target level a fixed time in advance, set to the delay of the cortical response, so that it could compensate for that delay (5 samples, 143\,ms, in all three sessions; Figure~\ref{fig:figure5}A; Materials and Methods).}
-\ai{Each session randomly interleaved four modes: open loop (OL), open loop with preview (OL$+$p), closed loop (CL) and closed loop with preview (CL$+$p).}
-\ai{We describe one session (Mouse~3b, 200 trials) in detail and then all three sinusoidal sessions of Mouse~3 (3a, 3b and 3d).}
+\aditya{We show that the PI controller can also shape regional activity to follow a specified time-varying target level.}
+\aditya{The target level was a 1\,Hz sinusoid over a 4\,s window.}
+\aditya{We used \textit{preview}, a preemptive adjustment of the reference signal fed to the controller, to compensate for the lag of the cortical response (Figure~\ref{fig:figure5}A; Materials and Methods).}
+\aditya{Preview advanced the target level by 5 samples (143\,ms) in all three sessions.}
+\aditya{This accounted for the slowness of the opsin kinetics and the system latency.}
+\aditya{The preview acts as a trajectory controller that feeds the updated reference command as input to the PI controller loop (Figure~\ref{fig:figure5}A).}
+\aditya{During the experiment, each session randomly interleaved four modes: open loop (OL), open loop with preview (OL$+$p), closed loop (CL) and closed loop with preview (CL$+$p).}
+\aditya{We describe one session (Mouse~3b, 200 trials) in detail and then all three sinusoidal sessions of Mouse~3 (3a, 3b and 3d).}
 \begin{figure}[!tp]
     \centering
     \includegraphics[width=\linewidth]{images/Figure5.pdf}
-    \caption{\ai{\textbf{Feedback and preview correct different errors in tracking a sinusoidal target level.}}\\
+    \caption{\aditya{\textbf{Feedback and preview correct different errors in tracking a sinusoidal target level.}}\\
 \small{
-\ai{B--H, Mouse~3b; I--K, sessions 3a, 3b and 3d of Mouse~3. Modes: OL, open loop (red); OL$+$p, OL with preview (orange); CL, closed loop (blue); CL$+$p, CL with preview (green). Gray, laser power ($\times 2$ in B); black dashed, target level.}\\
-\ai{\textbf{A:} Controller architecture. A preview block shifts the target level forward by a fixed lookahead before it reaches the PI controller.}
-\ai{\textbf{B:} One representative trial per mode; vertical lines and shading mark the stimulation window.}
-\ai{\textbf{C:} Trial average $\pm$ SD ($n = 51, 46, 46, 57$ trials for OL, OL$+$p, CL, CL$+$p).}
-\ai{\textbf{D:} Trial-average laser power $\pm$ SD (mW); panels B--D share the time axis of D.}\\
-\ai{\textbf{E:} Across-trial variance over time.} \ai{\textbf{F:} RMSE over time, mean $\pm$ SEM of the squared error, square-rooted after averaging (so the bands are asymmetric).}\\
-\ai{\textbf{G:} Per-trial RMSE by mode, sample-normalized over the full 4\,s stimulation window. Half-violins, full distribution (density estimated in log space); dots, individual trials; bars, median and interquartile range; logarithmic axis. Per-trial RMSE SD: OL $1.22$, OL$+$p $1.64$, CL $0.99$, CL$+$p $1.01$.}\\
-\ai{\textbf{H:} Phase lag relative to the target level from a 1\,Hz fundamental fit to the trial average; dashed line, preview lookahead ($51^\circ$ at 1\,Hz).}\\
-\ai{\textbf{I--K:} Per-session values for the three sessions: per-trial RMSE (I), phase lag (J) and across-trial variance (K). One point per session per mode, joined by faint lines; bold bar, across-session mean; horizontal line in J, zero lag. Controller gains, target amplitude and delivered optical power differ between sessions. No significance tests are reported for this figure ($n = 3$ sessions). Pooled per-trial RMSE, mean $\pm$ SD: OL $4.08 \pm 1.40$ ($n = 136$ trials), OL$+$p $3.77 \pm 1.38$ ($n = 110$), CL $3.00 \pm 1.12$ ($n = 100$), CL$+$p $3.08 \pm 1.11$ ($n = 132$).}\\
+\aditya{B--H, Mouse~3b. I--K, sessions 3a, 3b and 3d of Mouse~3. Modes: OL, open loop (red); OL$+$p, OL with preview (orange); CL, closed loop (blue); CL$+$p, CL with preview (green). Gray, laser power ($\times 2$ in B). Black dashed line, target level.}\\
+\aditya{\textbf{A:} Controller architecture. A preview block shifts the target level forward by a fixed lookahead before it reaches the PI controller.}
+\aditya{\textbf{B:} One representative trial per mode. Vertical lines and shading, stimulation window.}
+\aditya{\textbf{C:} Trial average $\pm$ SEM ($n = 51, 46, 46, 57$ trials for OL, OL$+$p, CL, CL$+$p).}
+\aditya{\textbf{D:} Trial-average laser power $\pm$ SD (mW). Panels B--D share the time axis of D.}\\
+\aditya{\textbf{E:} Across-trial variance over time.} \aditya{\textbf{F:} RMSE over time, mean $\pm$ SEM of the squared error, square-rooted after averaging (so the bands are asymmetric).}\\
+\aditya{\textbf{G:} Per-trial RMSE by mode, sample-normalized over the full 4\,s stimulation window. Half-violins, full distribution (density estimated in log space). Dots, individual trials. Bars, median and interquartile range. Logarithmic axis. Per-trial RMSE SD: OL $1.22$, OL$+$p $1.64$, CL $0.99$, CL$+$p $1.01$.}\\
+\aditya{\textbf{H:} Phase lag relative to the target level, from a 1\,Hz fundamental fit to the trial average. Dashed line, preview lookahead ($51^\circ$ at 1\,Hz).}\\
+\aditya{\textbf{I--K:} Per-session values for the three sessions: per-trial RMSE (I, mean over the session's trials), phase lag (J) and across-trial variance (K). One point per session per mode, joined by faint lines. Bold bar, across-session mean. Horizontal line in J, zero lag. Controller gains, target amplitude and delivered optical power differed between sessions. No significance tests are reported for this figure ($n = 3$ sessions). Pooled per-trial RMSE, mean $\pm$ SD: OL $4.08 \pm 1.40$ ($n = 136$ trials), OL$+$p $3.77 \pm 1.38$ ($n = 110$), CL $3.00 \pm 1.12$ ($n = 100$), CL$+$p $3.08 \pm 1.11$ ($n = 132$).}\\
 }}
     \label{fig:figure5}
 \end{figure}
-\ai{Under open loop, the response followed the shape of the target level but lagged it and varied from trial to trial (Figure~\ref{fig:figure5}B; laser power in D).}
-\ai{The trial average was sinusoidal in every mode, with the widest across-trial spread under open loop (Figure~\ref{fig:figure5}C).}
+\aditya{Under open loop, the response followed the shape of the target level but lagged it and varied from trial to trial (Figure~\ref{fig:figure5}B).}
+\aditya{Adding preview reduced the phase lag of the response behind the target level.}
+\aditya{The closed-loop controller tracked the target level with less variability from trial to trial, and adding preview to it reduced its lag (Figure~\ref{fig:figure5}B; laser power in D).}
+\aditya{The spread across trials was wider in both open-loop modes than in both closed-loop modes (single trials in Figure~\ref{fig:figure5}B, trial average $\pm$ SEM in C), and the laser power varied from trial to trial only in closed loop (D).}
+\aditya{Feedback reduced the trial-to-trial variability here as it did with a constant target level (Figure~\ref{fig:figure3}).}
 
-\ai{Feedback reduced both the trial-to-trial spread and the error.}
-\ai{From OL to CL, across-trial variance decreased from $11.8$ to $5.8\,(\%\,\Delta F/F)^2$ (Figure~\ref{fig:figure5}E), the time-resolved error decreased with it (Figure~\ref{fig:figure5}F), and median per-trial RMSE decreased from $3.59$ to $2.26$\,\%\,$\Delta F/F$ (Figure~\ref{fig:figure5}G).}
-
-\ai{Preview corrected the lag of the response behind the target level.}
-\ai{The response lagged the target level by $71^\circ$ under OL and $46^\circ$ under CL, and preview reduced both lags to near zero ($16^\circ$ and $2^\circ$; Figure~\ref{fig:figure5}H).}
-\ai{The open-loop shift ($55^\circ$) was close to the five-sample lookahead ($51^\circ$), as expected from the design, and pooled over the three sessions, the per-trial lag decreased by $5.7$ samples on average (6 in the median).}
-\ai{Preview did not lower the error as feedback did; median RMSE changed little from OL to OL$+$p ($3.59$ and $3.58$), and adding preview to closed loop did not improve it (CL $2.26$, CL$+$p $3.00$; Figure~\ref{fig:figure5}G).}
-
-\ai{With three sessions, we report no significance tests and take the direction of each effect and its consistency across sessions as the result.}
-\ai{In each session, per-trial RMSE (Figure~\ref{fig:figure5}I) and across-trial variance (Figure~\ref{fig:figure5}K) were lower under closed loop than under open loop, and preview removed the lag (Figure~\ref{fig:figure5}J).}
-\ai{Pooled over sessions, mean per-trial RMSE decreased from $4.08$ under OL to $3.00$ under CL, with a smaller change from preview (OL$+$p $3.77$, CL$+$p $3.08$).}
-\ai{CL$+$p, the controller with both feedback and preview, therefore removed the lag while keeping its error below open loop, and its per-trial RMSE was as tightly spread as under closed loop (SD $1.01$ and $0.99$ in the detailed session, $1.11$ and $1.12$ pooled over sessions).}
+\aditya{Feedback reduced both the trial-to-trial spread and the error.}
+\aditya{From OL to CL, across-trial variance decreased from $11.8$ to $5.8\,(\%\,\Delta F/F)^2$ (Figure~\ref{fig:figure5}E), and RMSE over time decreased with it (Figure~\ref{fig:figure5}F).}
+\aditya{Median per-trial RMSE decreased from $3.59$ to $2.26$\,\%\,$\Delta F/F$ (Figure~\ref{fig:figure5}G).}
+\aditya{Median per-trial RMSE was $3.59$ under OL and $3.58$ under OL$+$p, and in closed loop it was higher with preview (CL $2.26$, CL$+$p $3.00$; Figure~\ref{fig:figure5}G).}
+\aditya{The response lagged the target level by $71^\circ$ under OL and $46^\circ$ under CL, and preview reduced these lags to $16^\circ$ and $2^\circ$ (Figure~\ref{fig:figure5}H).}
+\aditya{Under open loop, preview shifted the response by $55^\circ$, close to the five-sample lookahead ($51^\circ$).}
+\aditya{With three sessions, we report no significance tests and take the direction of each effect and its consistency across sessions as the result.}
+\aditya{In each session, per-trial RMSE and across-trial variance were lower under CL than under OL (Figure~\ref{fig:figure5}I,K).}
+\aditya{In each session, preview reduced the lag in both open and closed loop, to between $-12^\circ$ and $16^\circ$ (Figure~\ref{fig:figure5}J).}
+\aditya{Pooled over sessions, mean per-trial RMSE decreased from $4.08$ under OL to $3.00$ under CL, with a smaller change from preview (OL$+$p $3.77$, CL$+$p $3.08$).}
+\aditya{CL$+$p, the controller with both feedback and preview, reduced the lag and kept its error below that of open loop.}
+\aditya{Its per-trial RMSE was as tightly spread as under CL (SD $1.01$ and $0.99$ in Mouse~3b, $1.11$ and $1.12$ pooled over sessions).}
+\aditya{Thus, feedback and preview corrected different errors.}
+\aditya{Feedback reduced the variability from trial to trial, and preview reduced the lag.}
+\aditya{Preview did so with a model as simple as a fixed delay, which suggests that a controller with a model of the cortical response, such as a model-predictive controller, could correct both errors.}
 
 % ------------------------------------------------------------
 \subsection*{\ai{In simulation, predicting the disturbance lowers the error left by feedback}}
